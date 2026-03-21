@@ -8,6 +8,7 @@ import java.time.LocalDate;
 public class GiocoDaTavolo extends Gioco {
     private Duration durataPartitaMedia;
 
+    //Costruttore
     public GiocoDaTavolo(long id, String titolo, LocalDate annoPubblicazione, double prezzo, TipologiaDiGioco tipologiaGioco, int numMinGiocatori, int numMaxGiocatori) {
         super(id, titolo, annoPubblicazione, prezzo, tipologiaGioco, numMinGiocatori, numMaxGiocatori);
     }
@@ -17,4 +18,21 @@ public class GiocoDaTavolo extends Gioco {
         this.durataPartitaMedia = durataPartitaMedia;
     }
 
+    //Getter
+    public Duration getDurataPartitaMedia() {
+        return durataPartitaMedia;
+    }
+
+    @Override
+    public long getId() {
+        return super.getId();
+    }
+
+    @Override
+    public String toString() {
+        return "GiocoDaTavolo{" +
+                super.toString() +
+                "durataPartitaMedia=" + durataPartitaMedia +
+                "} ";
+    }
 }
