@@ -75,4 +75,77 @@ public class Collezione {
     }
 
     //4.ricerca per numero di giocatori
+    //Il metodo restituisce una List<Gioco>
+    //Il mio metodo costruisce
+    //Il mio metodo finisce quando scorre tutta la lista
+    //Mi restituisce una lista aggiornata
+    //Se la mia ricerca mi dà risultato negativo stampo un messaggio.
+
+
+    public List<Gioco> numeroGiocatori(List<Gioco> collezione, int numMinGiocatori, int numMaxGiocatori) {
+        List<Gioco> listaGiochiPerGiocatori = new ArrayList<>();
+        if (numMinGiocatori < 2) {
+            System.out.println("La gioco deve avere un minimo di 2 giocatori");
+            return null;
+        }
+        if (numMaxGiocatori > 12) {
+            System.out.println("Il gioco deve rientrare tra 2 e 12");
+            return null;
+        }
+        for (int i = 0; i < collezione.size(); i++) {
+            if (collezione.get(i).getNumMinGiocatori() >= numMinGiocatori && collezione.get(i).getNumMaxGiocatori() <= numMaxGiocatori) {
+                listaGiochiPerGiocatori.add(collezione.get(i));
+            }
+        }
+        if (listaGiochiPerGiocatori.isEmpty()) {
+            System.out.println("Non c'è nessun gioco con questo numero di giocatori");
+        }
+        return listaGiochiPerGiocatori;
+    }
+
+    //5.rimozione di un elemento dato un codice ID
+    //Il metodo restituisce una List<Gioco>
+    //Il mio metodo costruisce
+    //Il mio metodo finisce quando scorre tutta la lista
+    //Mi restituisce una lista aggiornata
+    //Se la mia ricerca mi dà risultato negativo stampo un messaggio.
+
+    //5.1 metodo con rimozione dalla lista originaria
+    public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+        boolean rimosso = false;
+        if (gioco.getId() == -1) {
+            System.out.println("Il formato id non è corretto");
+            return null;
+        } else if (gioco.getId() == 0) {
+            throw new IdNotFoundExcepetion(gioco.getId());
+        }
+        for (int i = 0; i < collezione.size(); i++) {
+            if (collezione.get(i).getId() == gioco.getId()) {
+                rimosso = true;
+                collezione.remove(collezione.get(i));
+            }
+        }
+        if (!rimosso) {
+            System.out.println("Nessun gioco è stato rimosso");
+        }
+        return collezione;
+    }
+
+//    //5.2 metodo con rimozione dalla lista originaria
+//    public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+//        List<Gioco> nuovaListaGiochi = new ArrayList<>();
+//        if (gioco.getId() == -1) {
+//            System.out.println("Il formato id non è corretto");
+//            return null;
+//        } else if (gioco.getId() == 0) {
+//            throw new IdNotFoundExcepetion(gioco.getId());
+//        }
+//        for (int i = 0; i < collezione.size(); i++) {
+//            if (collezione.get(i).getId() == gioco.getId()) {
+//                collezione.remove(collezione.get(i));
+//                nuovaListaGiochi.add(gioco);
+//            }
+//        }
+//        return nuovaListaGiochi;
+//    }
 }
