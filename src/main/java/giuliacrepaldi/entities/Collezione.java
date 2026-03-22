@@ -4,6 +4,7 @@ import giuliacrepaldi.exceptions.IdNotFoundExcepetion;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class Collezione {
     private List<Gioco> giochi = new ArrayList<>();
@@ -30,6 +31,25 @@ public class Collezione {
         return nuovaCollezione;
     }
 
+    //1.1 metodo con gli streams e lamba function
+    List<Gioco> nuovoGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+        if (gioco.getId() == -1) {
+            System.out.println("Il formato id non è corretto");
+            return null;
+        } else if (gioco.getId() == 0) {
+            throw new IdNotFoundExcepetion(gioco.getId());
+        }
+        boolean idGioco = collezione.stream().anyMatch(g -> g.getId() == gioco.getId());
+        if (idGioco) {
+            System.out.println("Esiste già questo id");
+            return null;
+        }
+        List<Gioco> nuovaCollezione = new ArrayList<>();
+        nuovaCollezione.add(gioco);
+        return nuovaCollezione;
+    }
+
+
     //2.metodo per ricerca ID
     public void ricercaGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
         boolean trovato = false;
@@ -51,6 +71,23 @@ public class Collezione {
         System.out.println("Gioco non trovato");
     }
 
+    //2.1 metodo con gli streams e lamba
+    public void ricercaGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+        if (gioco.getId() == -1) {
+            System.out.println("Il formato id non è corretto");
+            return;
+        } else if (gioco.getId() == 0) {
+            throw new IdNotFoundExcepetion(gioco.getId());
+        } else if (collezione.isEmpty()) {
+            System.out.println("La collezione di giochi è vuota");
+            return;
+        }
+        Optional<Gioco> risultato = collezione.stream().filter(g -> g.getId() == gioco.getId()).findFirst();
+        risultato.ifPresentOrElse(
+                g -> System.out.println("Il gioco è: " + g.getTitolo() + " e il suo id è: " + g.getId()),
+                () -> System.out.println("Gioco non trovato")
+        );
+    }
     //3.metodo per prezzo, deve ritornare quindi una lista di giochi
     // con prezzo inferiore al prezzo inserito
 
@@ -72,6 +109,15 @@ public class Collezione {
             System.out.println("Non c'è nessun gioco inferiore a questo prezzo");
         }
         return giochiPrezzoInferiore;
+    }
+
+    //3.1 metodo con gli streams e lamba
+    public List<Gioco> trovaPrezzoInferiore2(List<Gioco> collezione, double prezzo) {
+        List<Gioco> comparatorePrezzi = collezione.stream().filter(g -> g.getPrezzo() <= prezzo).toList();
+        if (comparatorePrezzi.isEmpty()) {
+            System.out.println("Non c'è nessun gioco inferiore a questo prezzo");
+        }
+        return comparatorePrezzi;
     }
 
     //4.ricerca per numero di giocatori
@@ -103,6 +149,23 @@ public class Collezione {
         return listaGiochiPerGiocatori;
     }
 
+    //4.1 metodo con gli streams e lamba
+    public List<Gioco> numeroGiocatori2(List<Gioco> collezione, int numMinGiocatori, int numMaxGiocatori) {
+        if (numMinGiocatori < 2) {
+            System.out.println("La gioco deve avere un minimo di 2 giocatori");
+            return null;
+        }
+        if (numMaxGiocatori > 12) {
+            System.out.println("Il gioco deve rientrare tra 2 e 12");
+            return null;
+        }
+        List<Gioco> listaNumeroGiocatori = collezione.stream().filter(g -> g.getNumMinGiocatori() >= numMinGiocatori && g.getNumMaxGiocatori() <= numMaxGiocatori).toList();
+        if (listaNumeroGiocatori.isEmpty()) {
+            System.out.println("Non esiste nessun gioco corrispondente");
+        }
+        return listaNumeroGiocatori;
+    }
+
     //5.rimozione di un elemento dato un codice ID
     //Il metodo restituisce una List<Gioco>
     //Il mio metodo costruisce
@@ -131,6 +194,22 @@ public class Collezione {
         return collezione;
     }
 
+    //5.1.1 metodo con gli streams e lamba
+    public List<Gioco> rimuoviGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+        if (gioco.getId() == -1) {
+            System.out.println("Il formato id non è corretto");
+            return null;
+        } else if (gioco.getId() == 0) {
+            throw new IdNotFoundExcepetion(gioco.getId());
+        }
+        List<Gioco> eliminaGioco = collezione.stream().filter(g -> !(g.getId() == gioco.getId())).toList();
+        if (eliminaGioco.size() == collezione.size()) {
+            System.out.println("Nessun gioco è stato rimosso");
+        }
+        return eliminaGioco;
+    }
+
+
 //    //5.2 metodo con rimozione dalla lista originaria
 //    public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
 //        List<Gioco> nuovaListaGiochi = new ArrayList<>();
@@ -148,4 +227,12 @@ public class Collezione {
 //        }
 //        return nuovaListaGiochi;
 //    }
+
+    //6.aggiornamento di un elemento esistente dato l'ID
+
+
+    //7.statistiche della collezione: stampa il numero totale di videogiochi e giochi da tavolo presenti, il gioco
+    //con il prezzo più alto e la medie dei prezzi di tutti gli elementi.
+
+
 }
