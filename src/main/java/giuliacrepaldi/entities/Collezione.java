@@ -2,17 +2,20 @@ package giuliacrepaldi.entities;
 
 import giuliacrepaldi.exceptions.IdNotFoundExcepetion;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
-public class Collezione {
+public class Collezione extends Gioco {
     private List<Gioco> giochi = new ArrayList<>();
+
+    public Collezione(long id, String titolo, double prezzo) {
+        super(id, titolo, prezzo);
+    }
+
 
     //METODI
     //1.metodo per aggiungere un elemento (ma non con lo stesso id)
     List<Gioco> nuovoGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
-        List<Gioco> nuovaCollezione = new ArrayList<>();
+        List<Gioco> nuovaCollezione = new ArrayList<>(collezione);
         if (gioco.getId() == -1) {
             System.out.println("Il formato id non è corretto");
             return null;
@@ -88,16 +91,14 @@ public class Collezione {
                 () -> System.out.println("Gioco non trovato")
         );
     }
+
     //3.metodo per prezzo, deve ritornare quindi una lista di giochi
     // con prezzo inferiore al prezzo inserito
-
     //il metodo restituisce una List<Gioco>
     //Il mio metodo costruire
     //Il mio metodo finisce quando scorre tutta la lista
     //mi restituisce una lista nuova aggiornata
     //Se la ricerca mi dà risultato negativo stampo un messaggio, ma devo fare continuare il ciclo (?)
-
-
     public List<Gioco> trovaPrezzoInferiore(List<Gioco> collezione, double prezzo) {
         List<Gioco> giochiPrezzoInferiore = new ArrayList<>();
         for (int i = 0; i < collezione.size(); i++) {
@@ -126,8 +127,6 @@ public class Collezione {
     //Il mio metodo finisce quando scorre tutta la lista
     //Mi restituisce una lista aggiornata
     //Se la mia ricerca mi dà risultato negativo stampo un messaggio.
-
-
     public List<Gioco> numeroGiocatori(List<Gioco> collezione, int numMinGiocatori, int numMaxGiocatori) {
         List<Gioco> listaGiochiPerGiocatori = new ArrayList<>();
         if (numMinGiocatori < 2) {
@@ -159,7 +158,7 @@ public class Collezione {
             System.out.println("Il gioco deve rientrare tra 2 e 12");
             return null;
         }
-        List<Gioco> listaNumeroGiocatori = collezione.stream().filter(g -> g.getNumMinGiocatori() >= numMinGiocatori && g.getNumMaxGiocatori() <= numMaxGiocatori).toList();
+        List<Gioco> listaNumeroGiocatori = collezione.stream().filter(g -> g.getNumMinGiocatori() >= numMinGiocatori && g.getNumMaxGiocatori() <= numMaxGiocatori).sorted().toList();
         if (listaNumeroGiocatori.isEmpty()) {
             System.out.println("Non esiste nessun gioco corrispondente");
         }
@@ -172,7 +171,6 @@ public class Collezione {
     //Il mio metodo finisce quando scorre tutta la lista
     //Mi restituisce una lista aggiornata
     //Se la mia ricerca mi dà risultato negativo stampo un messaggio.
-
     //5.1 metodo con rimozione dalla lista originaria
     public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
         boolean rimosso = false;
@@ -209,8 +207,7 @@ public class Collezione {
         return eliminaGioco;
     }
 
-
-//    //5.2 metodo con rimozione dalla lista originaria
+    //5.2 metodo con rimozione dalla lista originaria
 //    public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
 //        List<Gioco> nuovaListaGiochi = new ArrayList<>();
 //        if (gioco.getId() == -1) {
@@ -228,11 +225,33 @@ public class Collezione {
 //        return nuovaListaGiochi;
 //    }
 
+
     //6.aggiornamento di un elemento esistente dato l'ID
+    public List<Gioco> aggiornaGioco(List<Gioco> collezione, long id, Gioco giocoAggiornato) throws IdNotFoundExcepetion {
+        if (giocoAggiornato.getId() == -1) {
+            System.out.println("Il formato id non è corretto");
+            return null;
+        } else if (giocoAggiornato.getId() == 0) {
+            throw new IdNotFoundExcepetion(giocoAggiornato.getId());
+        }
+        return collezione.stream().map(g -> g.getId() == id ? giocoAggiornato : g).toList();
+    }
 
 
     //7.statistiche della collezione: stampa il numero totale di videogiochi e giochi da tavolo presenti, il gioco
     //con il prezzo più alto e la medie dei prezzi di tutti gli elementi.
+    public void statisticheGiochi(List<Gioco> collezione) {
+        List<Gioco> totaleVideogiochi = collezione.stream().filter(g -> g instanceof Videogioco).toList();
+        System.out.println("Totale Videogiochi è di: " + totaleVideogiochi.size());
+        List<Gioco> totaleGiochiDaTavolo = collezione.stream().filter(g -> g instanceof GiocoDaTavolo).toList();
+        System.out.println("Totale Giochi da Tavolo è di: " + totaleGiochiDaTavolo.size());
+//        OptionalDouble prezzoMassimo = collezione.stream().mapToDouble(Gioco::getPrezzo).max();
+//        System.out.println("Il gioco con il prezzo massimo è: " + Gioco.getTitolo() + prezzoMassimo);
+        Optional<Gioco> prezzoMassimo = collezione.stream().max(Comparator.comparingDouble(Gioco::getPrezzo));
+        prezzoMassimo.ifPresent(g -> System.out.println("Il gioco con il prezzo massimo è: " + g.getTitolo() + " " + g.getPrezzo()));
+        OptionalDouble mediaPrezziGiochi = collezione.stream().mapToDouble(Gioco::getPrezzo).average();
+        mediaPrezziGiochi.ifPresent(m -> System.out.println("Il prezzo medio è: " + m));
 
+    }
 
 }

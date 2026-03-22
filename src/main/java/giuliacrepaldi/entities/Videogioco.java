@@ -2,7 +2,6 @@ package giuliacrepaldi.entities;
 
 import giuliacrepaldi.dropdown.GenereVideogiochi;
 import giuliacrepaldi.dropdown.PiattaformaVideogiochi;
-import giuliacrepaldi.dropdown.TipologiaDiGioco;
 
 import java.time.Duration;
 import java.time.LocalDate;

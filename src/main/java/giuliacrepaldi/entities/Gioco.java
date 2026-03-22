@@ -1,7 +1,5 @@
 package giuliacrepaldi.entities;
 
-import giuliacrepaldi.dropdown.TipologiaDiGioco;
-
 import java.time.LocalDate;
 
 
@@ -60,10 +58,6 @@ public abstract class Gioco {
 
     public double getPrezzo() {
         return prezzo;
-    }
-
-    public TipologiaDiGioco getTipologiaGioco() {
-        return tipologiaGioco;
     }
 
     public int getNumMinGiocatori() {

@@ -1,7 +1,5 @@
 package giuliacrepaldi.entities;
 
-import giuliacrepaldi.dropdown.TipologiaDiGioco;
-
 import java.time.Duration;
 import java.time.LocalDate;
 
