@@ -1,26 +1,30 @@
 package giuliacrepaldi.entities;
 
-import giuliacrepaldi.exceptions.IdNotFoundExcepetion;
+import giuliacrepaldi.exceptions.IdNotFoundException;
 
 import java.util.*;
 
 public class Collezione extends Gioco {
-    private List<Gioco> giochi = new ArrayList<>();
 
     public Collezione(long id, String titolo, double prezzo) {
         super(id, titolo, prezzo);
     }
 
+    public Collezione() {
+        super();
+    }
+
 
     //METODI
     //1.metodo per aggiungere un elemento (ma non con lo stesso id)
-    List<Gioco> nuovoGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+    public List<Gioco> nuovoGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundException {
         List<Gioco> nuovaCollezione = new ArrayList<>(collezione);
         if (gioco.getId() == -1) {
             System.out.println("Il formato id non è corretto");
             return null;
         } else if (gioco.getId() == 0) {
-            throw new IdNotFoundExcepetion(gioco.getId());
+            throw new IdNotFoundException(gioco.getId());
+            // throw new IdNotFoundException(gioco.getId());
         }
         for (int i = 0; i < collezione.size(); i++) {
             if (collezione.get(i).getId() == gioco.getId()) {
@@ -35,32 +39,32 @@ public class Collezione extends Gioco {
     }
 
     //1.1 metodo con gli streams e lamba function
-    List<Gioco> nuovoGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+    public List<Gioco> nuovoGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundException {
         if (gioco.getId() == -1) {
             System.out.println("Il formato id non è corretto");
             return null;
         } else if (gioco.getId() == 0) {
-            throw new IdNotFoundExcepetion(gioco.getId());
+            throw new IdNotFoundException(gioco.getId());
         }
         boolean idGioco = collezione.stream().anyMatch(g -> g.getId() == gioco.getId());
         if (idGioco) {
             System.out.println("Esiste già questo id");
             return null;
         }
-        List<Gioco> nuovaCollezione = new ArrayList<>();
+        List<Gioco> nuovaCollezione = new ArrayList<>(collezione);
         nuovaCollezione.add(gioco);
         return nuovaCollezione;
     }
 
 
     //2.metodo per ricerca ID
-    public void ricercaGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+    public void ricercaGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundException {
         boolean trovato = false;
         if (gioco.getId() == -1) {
             System.out.println("Il formato id non è corretto");
             return;
         } else if (gioco.getId() == 0) {
-            throw new IdNotFoundExcepetion(gioco.getId());
+            throw new IdNotFoundException(gioco.getId());
         } else if (collezione.isEmpty()) {
             System.out.println("La collezione di giochi è vuota");
             return;
@@ -75,17 +79,17 @@ public class Collezione extends Gioco {
     }
 
     //2.1 metodo con gli streams e lamba
-    public void ricercaGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
-        if (gioco.getId() == -1) {
+    public void ricercaGioco2(List<Gioco> collezione, long id) throws IdNotFoundException {
+        if (id == -1) {
             System.out.println("Il formato id non è corretto");
             return;
-        } else if (gioco.getId() == 0) {
-            throw new IdNotFoundExcepetion(gioco.getId());
+        } else if (id == 0) {
+            throw new IdNotFoundException(id);
         } else if (collezione.isEmpty()) {
             System.out.println("La collezione di giochi è vuota");
             return;
         }
-        Optional<Gioco> risultato = collezione.stream().filter(g -> g.getId() == gioco.getId()).findFirst();
+        Optional<Gioco> risultato = collezione.stream().filter(g -> g.getId() == id).findFirst();
         risultato.ifPresentOrElse(
                 g -> System.out.println("Il gioco è: " + g.getTitolo() + " e il suo id è: " + g.getId()),
                 () -> System.out.println("Gioco non trovato")
@@ -172,13 +176,13 @@ public class Collezione extends Gioco {
     //Mi restituisce una lista aggiornata
     //Se la mia ricerca mi dà risultato negativo stampo un messaggio.
     //5.1 metodo con rimozione dalla lista originaria
-    public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
+    public List<Gioco> rimuoviGioco(List<Gioco> collezione, Gioco gioco) throws IdNotFoundException {
         boolean rimosso = false;
         if (gioco.getId() == -1) {
             System.out.println("Il formato id non è corretto");
             return null;
         } else if (gioco.getId() == 0) {
-            throw new IdNotFoundExcepetion(gioco.getId());
+            throw new IdNotFoundException(gioco.getId());
         }
         for (int i = 0; i < collezione.size(); i++) {
             if (collezione.get(i).getId() == gioco.getId()) {
@@ -193,14 +197,14 @@ public class Collezione extends Gioco {
     }
 
     //5.1.1 metodo con gli streams e lamba
-    public List<Gioco> rimuoviGioco2(List<Gioco> collezione, Gioco gioco) throws IdNotFoundExcepetion {
-        if (gioco.getId() == -1) {
+    public List<Gioco> rimuoviGioco2(List<Gioco> collezione, long id) throws IdNotFoundException {
+        if (id == -1) {
             System.out.println("Il formato id non è corretto");
             return null;
-        } else if (gioco.getId() == 0) {
-            throw new IdNotFoundExcepetion(gioco.getId());
+        } else if (id == 0) {
+            throw new IdNotFoundException(id);
         }
-        List<Gioco> eliminaGioco = collezione.stream().filter(g -> !(g.getId() == gioco.getId())).toList();
+        List<Gioco> eliminaGioco = collezione.stream().filter(g -> !(g.getId() == id)).toList();
         if (eliminaGioco.size() == collezione.size()) {
             System.out.println("Nessun gioco è stato rimosso");
         }
@@ -227,12 +231,13 @@ public class Collezione extends Gioco {
 
 
     //6.aggiornamento di un elemento esistente dato l'ID
-    public List<Gioco> aggiornaGioco(List<Gioco> collezione, long id, Gioco giocoAggiornato) throws IdNotFoundExcepetion {
+    public List<Gioco> aggiornaGioco(List<Gioco> collezione, long id, Gioco giocoAggiornato) throws IdNotFoundException {
         if (giocoAggiornato.getId() == -1) {
             System.out.println("Il formato id non è corretto");
             return null;
         } else if (giocoAggiornato.getId() == 0) {
-            throw new IdNotFoundExcepetion(giocoAggiornato.getId());
+            throw new IdNotFoundException(giocoAggiornato.getId());
+            //throw new IdNotFoundExcepetion(giocoAggiornato.getId());
         }
         return collezione.stream().map(g -> g.getId() == id ? giocoAggiornato : g).toList();
     }

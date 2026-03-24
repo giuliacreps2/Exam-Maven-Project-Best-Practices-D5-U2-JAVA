@@ -7,12 +7,12 @@ public class GiocoDaTavolo extends Gioco {
     private Duration durataPartitaMedia;
 
     //Costruttore
-    public GiocoDaTavolo(long id, String titolo, LocalDate annoPubblicazione, double prezzo, TipologiaDiGioco tipologiaGioco, int numMinGiocatori, int numMaxGiocatori) {
-        super(id, titolo, annoPubblicazione, prezzo, tipologiaGioco, numMinGiocatori, numMaxGiocatori);
+    public GiocoDaTavolo(long id, String titolo, LocalDate annoPubblicazione, double prezzo, int numMinGiocatori, int numMaxGiocatori) {
+        super(id, titolo, annoPubblicazione, prezzo, numMinGiocatori, numMaxGiocatori);
     }
 
-    public GiocoDaTavolo(int i, String titolo, LocalDate annoPubblicazione, double prezzo, int numMinGiocatori, int numMaxGiocatori, TipologiaDiGioco tipologiaGioco, Duration durataPartitaMedia) {
-        super(0, titolo, annoPubblicazione, prezzo, tipologiaGioco, numMinGiocatori, numMaxGiocatori);
+    public GiocoDaTavolo(int i, String titolo, LocalDate annoPubblicazione, double prezzo, int numMinGiocatori, int numMaxGiocatori, Duration durataPartitaMedia) {
+        super(0, titolo, annoPubblicazione, prezzo, numMinGiocatori, numMaxGiocatori);
         this.durataPartitaMedia = durataPartitaMedia;
     }
 
